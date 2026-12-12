@@ -1,6 +1,7 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import { Toaster } from "sonner"
+import { Analytics } from "@vercel/analytics/react"
 import App from "./App.tsx"
 import "@fontsource/inter/400.css"
 import "@fontsource/inter/500.css"
@@ -14,6 +15,9 @@ import "./styles/globals.css"
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
+    <Analytics
+      beforeSend={(event) => (new URL(event.url).pathname.startsWith("/admin") ? null : event)}
+    />
     <Toaster
       position="bottom-right"
       toastOptions={{

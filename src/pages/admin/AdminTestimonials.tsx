@@ -15,7 +15,7 @@ import { toast } from "sonner"
 import { Check, X, Trash2, Star, Clock } from "lucide-react"
 
 export default function AdminTestimonials() {
-  useSEO({ title: "Admin — Temoignages" })
+  useSEO({ title: "Admin — Temoignages", noindex: true })
   const [testimonials, setTestimonials] = useState<ApiTestimonial[]>([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<"all" | "pending" | "approved" | "rejected">("all")

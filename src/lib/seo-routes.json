@@ -1,0 +1,78 @@
+{
+  "baseUrl": "https://projuridique.com",
+  "siteName": "Juridique Pro",
+  "defaultTitle": "Juridique Pro — Expert en formalités juridiques & création d'entreprises à Lyon et Nice",
+  "defaultImage": "/images/og-image.jpg",
+  "defaultImageAlt": "Juridique Pro — Création d'entreprise et formalités juridiques à Lyon et Nice",
+  "routes": {
+    "/": {
+      "description": "Juridique Pro — Cabinet expert en création de sociétés (SARL, SAS, SASU, SCI) dès 0€, micro-entreprise dès 59€. 500+ entreprises créées, 15 ans d'expérience. Bureaux à Lyon et Nice. Domiciliation, comptabilité, droit des sociétés.",
+      "changefreq": "weekly",
+      "priority": "1.0"
+    },
+    "/services": {
+      "title": "Services — Création d'entreprise, droit des sociétés, domiciliation",
+      "description": "Services Juridique Pro : création de société (SARL, SAS, SASU, SCI, EURL) dès 0€ HT, micro-entreprise dès 59€ HT, modification de statuts, domiciliation à Lyon et Nice, comptabilité, gestion administrative. Garantie anti-rejet du greffe.",
+      "changefreq": "monthly",
+      "priority": "0.9"
+    },
+    "/tarifs": {
+      "title": "Tarifs — Création d'entreprise dès 0€ HT",
+      "description": "Tarifs Juridique Pro : création société dès 0€ HT, micro-entreprise 59€ HT, changement dirigeant 59€ HT, domiciliation 19€/mois, comptabilité 39€/mois. Forfaits transparents sans frais cachés.",
+      "changefreq": "monthly",
+      "priority": "0.9"
+    },
+    "/a-propos": {
+      "title": "À propos — 15 ans d'expertise juridique",
+      "description": "Fondé par Clodia Oyane Nze, experte en droit des sociétés avec 15 ans d'expérience. Juridique Pro accompagne plus de 500 entreprises en France. Bureaux à Lyon-Vénissieux et Nice.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    "/blog": {
+      "title": "Blog — Conseils création d'entreprise",
+      "description": "Blog Juridique Pro : guides pratiques sur la création d'entreprise, choix du statut juridique (SARL vs SAS), fiscalité auto-entrepreneur, domiciliation, aides aux entrepreneurs en France.",
+      "changefreq": "weekly",
+      "priority": "0.8"
+    },
+    "/contact": {
+      "title": "Contact — Consultation gratuite",
+      "description": "Contactez Juridique Pro pour une consultation gratuite et sans engagement. Bureaux à Lyon-Vénissieux (37 av. Jean Cagne) et Nice (13 av. Cagnoli). Réponse sous 24h. Tél : +33 6 67 91 85 97.",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/temoignages": {
+      "title": "Témoignages clients",
+      "description": "Découvrez les témoignages de nos clients satisfaits. Partagez votre expérience avec Juridique Pro.",
+      "changefreq": "weekly",
+      "priority": "0.6"
+    },
+    "/mentions-legales": {
+      "title": "Mentions légales",
+      "description": "Mentions légales du site Juridique Pro — projuridique.com",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    "/politique-de-confidentialite": {
+      "title": "Politique de confidentialité",
+      "description": "Politique de confidentialité et protection des données personnelles — Juridique Pro",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    "/cgu": {
+      "title": "Conditions générales d'utilisation",
+      "description": "Conditions générales d'utilisation du site projuridique.com — Juridique Pro",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    "/connexion": {
+      "title": "Connexion",
+      "description": "Connectez-vous à votre compte Juridique Pro pour laisser un témoignage.",
+      "noindex": true
+    },
+    "/inscription": {
+      "title": "Inscription",
+      "description": "Créez votre compte Juridique Pro pour partager votre témoignage.",
+      "noindex": true
+    }
+  }
+}

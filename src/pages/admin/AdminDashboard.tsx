@@ -8,7 +8,7 @@ import { StatCardSkeleton, ListRowSkeleton } from "@/components/admin/AdminSkele
 import { MessageSquare, Star, FileText, Users, ArrowRight, Mail, Clock } from "lucide-react"
 
 export default function AdminDashboard() {
-  useSEO({ title: "Administration" })
+  useSEO({ title: "Administration", noindex: true })
   const [stats, setStats] = useState<AdminStats | null>(null)
   const [activity, setActivity] = useState<RecentActivity | null>(null)
   const [loading, setLoading] = useState(true)

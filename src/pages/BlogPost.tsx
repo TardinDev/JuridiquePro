@@ -14,8 +14,29 @@ export default function BlogPost() {
   const [notFound, setNotFound] = useState(false)
 
   useSEO({
-    title: post?.title || "Article",
+    title: notFound ? "Article introuvable" : post?.title,
     description: post?.excerpt,
+    canonical: `/blog/${slug}`,
+    noindex: notFound,
+    enabled: !loading,
+    jsonLd: post
+      ? {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          articleSection: post.category,
+          inLanguage: "fr-FR",
+          url: `https://projuridique.com/blog/${post.slug}`,
+          mainEntityOfPage: `https://projuridique.com/blog/${post.slug}`,
+          image: "https://projuridique.com/images/og-image.jpg",
+          ...(post.published_at && { datePublished: post.published_at }),
+          author: post.author_name
+            ? { "@type": "Person", name: post.author_name }
+            : { "@id": "https://projuridique.com/#organization" },
+          publisher: { "@id": "https://projuridique.com/#organization" },
+        }
+      : undefined,
   })
 
   useEffect(() => {

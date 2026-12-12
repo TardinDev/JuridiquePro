@@ -49,7 +49,7 @@ const emptyForm: PostForm = {
 }
 
 export default function AdminBlog() {
-  useSEO({ title: "Admin — Blog" })
+  useSEO({ title: "Admin — Blog", noindex: true })
   const [posts, setPosts] = useState<ApiBlogPost[]>([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)

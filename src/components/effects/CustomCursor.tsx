@@ -54,6 +54,8 @@ export function CustomCursor() {
       gsap.to(dot, { scale: 1, duration: 0.3 })
     }
 
+    // Masque le curseur natif seulement une fois le curseur personnalisé monté
+    document.documentElement.classList.add("custom-cursor")
     window.addEventListener("mousemove", moveCursor)
 
     const interactives = document.querySelectorAll("a, button, [data-cursor]")
@@ -63,6 +65,7 @@ export function CustomCursor() {
     })
 
     return () => {
+      document.documentElement.classList.remove("custom-cursor")
       window.removeEventListener("mousemove", moveCursor)
       interactives.forEach((el) => {
         el.removeEventListener("mouseenter", handleMouseEnterInteractive)

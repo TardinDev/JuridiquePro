@@ -20,7 +20,7 @@ const TABLE_LABELS: Record<keyof BackupSummary["counts"], string> = {
 }
 
 export default function AdminBackup() {
-  useSEO({ title: "Admin — Sauvegardes" })
+  useSEO({ title: "Admin — Sauvegardes", noindex: true })
 
   const [summary, setSummary] = useState<BackupSummary | null>(null)
   const [loading, setLoading] = useState(true)

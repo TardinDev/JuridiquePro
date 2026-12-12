@@ -2,7 +2,9 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/images/logo.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Juridique Pro — Expert en formalités juridiques et création d'entreprises (SARL, SAS, SASU, SCI, micro-entreprise). Accompagnement personnalisé à Lyon et Nice. Plus de 500 entreprises créées, 15 ans d'expérience, 98% de satisfaction." />
     <meta name="theme-color" content="#627A93" />
@@ -20,11 +22,16 @@
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content="https://projuridique.com/" />
     <meta property="og:site_name" content="Juridique Pro" />
+    <meta property="og:image" content="https://projuridique.com/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Juridique Pro — Création d'entreprise et formalités juridiques à Lyon et Nice" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Juridique Pro — Expert en création d'entreprises à Lyon et Nice" />
     <meta name="twitter:description" content="Création de sociétés dès 0€, micro-entreprise dès 59€. 500+ entreprises créées, 98% de satisfaction." />
+    <meta name="twitter:image" content="https://projuridique.com/images/og-image.jpg" />
 
     <title>Juridique Pro — Expert en formalités juridiques & création d'entreprises à Lyon et Nice</title>
 
@@ -37,8 +44,10 @@
       "name": "Juridique Pro",
       "legalName": "Oyane Nze Clodia",
       "url": "https://projuridique.com",
+      "logo": "https://projuridique.com/images/logo.png",
+      "image": "https://projuridique.com/images/og-image.jpg",
       "description": "Expert en formalités juridiques et création d'entreprises en France. Accompagnement personnalisé pour entrepreneurs et sociétés.",
-      "telephone": "+33758745623",
+      "telephone": "+33667918597",
       "email": "nze.claudia@yahoo.fr",
       "foundingDate": "2011",
       "founder": {
@@ -83,13 +92,7 @@
         "Guichet unique INPI",
         "Comptabilité d'entreprise",
         "Annonce légale"
-      ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "500",
-        "bestRating": "5"
-      }
+      ]
     }
     </script>
 
@@ -100,9 +103,10 @@
       "@type": "LegalService",
       "@id": "https://projuridique.com/#lyon",
       "name": "Juridique Pro — Lyon Vénissieux",
+      "image": "https://projuridique.com/images/og-image.jpg",
       "description": "Cabinet juridique spécialisé en création de sociétés et formalités juridiques. Siège social à Vénissieux (Lyon).",
       "url": "https://projuridique.com",
-      "telephone": "+33758745623",
+      "telephone": "+33667918597",
       "email": "nze.claudia@yahoo.fr",
       "priceRange": "€-€€",
       "currenciesAccepted": "EUR",
@@ -188,9 +192,10 @@
       "@type": "LegalService",
       "@id": "https://projuridique.com/#nice",
       "name": "Juridique Pro — Nice",
+      "image": "https://projuridique.com/images/og-image.jpg",
       "description": "Établissement Juridique Pro à Nice. Création d'entreprises, formalités juridiques et domiciliation commerciale en PACA.",
       "url": "https://projuridique.com",
-      "telephone": "+33758745623",
+      "telephone": "+33667918597",
       "email": "nze.claudia@yahoo.fr",
       "priceRange": "€-€€",
       "openingHoursSpecification": [
@@ -218,8 +223,8 @@
     }
     </script>
 
-    <!-- JSON-LD: FAQPage -->
-    <script type="application/ld+json">
+    <!-- JSON-LD: FAQPage (page d'accueil uniquement, retiré des autres pages au build) -->
+    <script type="application/ld+json" id="ld-faq">
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -292,7 +297,7 @@
     }
     </script>
 
-    <!-- JSON-LD: WebSite + SearchAction (pour Sitelinks Searchbox) -->
+    <!-- JSON-LD: WebSite -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -305,25 +310,9 @@
     }
     </script>
 
-    <!-- JSON-LD: BreadcrumbList -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://projuridique.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://projuridique.com/services" },
-        { "@type": "ListItem", "position": 3, "name": "Tarifs", "item": "https://projuridique.com/tarifs" },
-        { "@type": "ListItem", "position": 4, "name": "À propos", "item": "https://projuridique.com/a-propos" },
-        { "@type": "ListItem", "position": 5, "name": "Blog", "item": "https://projuridique.com/blog" },
-        { "@type": "ListItem", "position": 6, "name": "Contact", "item": "https://projuridique.com/contact" }
-      ]
-    }
-    </script>
 
     <style>
-      * { cursor: none; }
-      @media (max-width: 1023px) { * { cursor: auto; } }
+      @media (min-width: 1024px) { html.custom-cursor * { cursor: none; } }
     </style>
   </head>
   <body>

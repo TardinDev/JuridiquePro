@@ -89,7 +89,7 @@ export function Header() {
             className="group flex items-center gap-3 transition-opacity hover:opacity-90"
           >
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Juridique Pro"
               className="h-10 w-auto"
             />

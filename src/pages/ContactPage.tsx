@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label"
 import { Mail, Phone, MapPin, Send, Clock } from "lucide-react"
 import { COMPANY, LOCATIONS } from "@/lib/constants"
 import { MagneticButton } from "@/components/effects/MagneticButton"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import { toast } from "sonner"
 import { apiSubmitContact } from "@/lib/api"
 import gsap from "gsap"
@@ -29,12 +29,7 @@ const contactSchema = z.object({
 type ContactForm = z.infer<typeof contactSchema>
 
 export default function ContactPage() {
-  useSEO({
-    title: "Contact — Consultation gratuite",
-    description:
-      "Contactez Juridique Pro pour une consultation gratuite et sans engagement. Bureaux à Lyon-Vénissieux (37 av. Jean Cagne) et Nice (13 av. Cagnoli). Réponse sous 24h. Tél: +33 7 58 74 56 23.",
-    canonical: "/contact",
-  })
+  useSEO(pageSEO("/contact"))
 
   const formRef = useRef<HTMLDivElement>(null)
 
@@ -188,7 +183,7 @@ export default function ContactPage() {
                       </Label>
                       <Input
                         id="phone"
-                        placeholder="+33 7 58 74 56 23"
+                        placeholder="+33 6 12 34 56 78"
                         className="rounded-xl"
                         {...register("phone")}
                       />

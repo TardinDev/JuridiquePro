@@ -1,32 +1,43 @@
 # Robots classiques
 User-agent: *
 Allow: /
-Sitemap: https://projuridique.com/sitemap.xml
+Disallow: /admin
 
 # Crawlers IA — autoriser explicitement
 User-agent: GPTBot
 Allow: /
+Disallow: /admin
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
 
 User-agent: Bytespider
 Allow: /
+Disallow: /admin
 
 User-agent: CCBot
 Allow: /
+Disallow: /admin
 
 User-agent: Cohere-ai
 Allow: /
+Disallow: /admin
+
+Sitemap: https://projuridique.com/sitemap.xml

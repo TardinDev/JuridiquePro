@@ -12,7 +12,7 @@ import { Star, Quote, Send, LogIn, MessageSquarePlus, CheckCircle } from "lucide
 import { useAuthStore } from "@/store/useAuthStore"
 import { apiGetTestimonials, apiSubmitTestimonial, type ApiTestimonial } from "@/lib/api"
 import { TESTIMONIALS } from "@/lib/constants"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import { toast } from "sonner"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -31,10 +31,7 @@ const testimonialSchema = z.object({
 type TestimonialForm = z.infer<typeof testimonialSchema>
 
 export default function TestimonialsPage() {
-    useSEO({
-        title: "Témoignages",
-        description: "Découvrez les témoignages de nos clients satisfaits. Partagez votre expérience avec Juridique Pro.",
-    })
+    useSEO(pageSEO("/temoignages"))
 
     const sectionRef = useRef<HTMLElement>(null)
     const user = useAuthStore((s) => s.user)

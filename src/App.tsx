@@ -15,6 +15,7 @@ const RegisterPage = lazy(() => import("@/pages/RegisterPage"))
 const TestimonialsPage = lazy(() => import("@/pages/TestimonialsPage"))
 const MentionsLegales = lazy(() => import("@/pages/MentionsLegales"))
 const PolitiqueConfidentialite = lazy(() => import("@/pages/PolitiqueConfidentialite"))
+const CGU = lazy(() => import("@/pages/CGU"))
 const NotFound = lazy(() => import("@/pages/NotFound"))
 
 // Admin (lazy-loaded with named exports)
@@ -78,6 +79,7 @@ export default function App() {
               <Route path="inscription" element={<RegisterPage />} />
               <Route path="mentions-legales" element={<MentionsLegales />} />
               <Route path="politique-de-confidentialite" element={<PolitiqueConfidentialite />} />
+              <Route path="cgu" element={<CGU />} />
               <Route path="*" element={<NotFound />} />
             </Route>
 

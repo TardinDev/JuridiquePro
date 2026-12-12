@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import { UserPlus, Mail, Lock, User, ArrowRight } from "lucide-react"
 import { useAuthStore } from "@/store/useAuthStore"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import { toast } from "sonner"
 
 const registerSchema = z
@@ -29,10 +29,7 @@ const registerSchema = z
 type RegisterForm = z.infer<typeof registerSchema>
 
 export default function RegisterPage() {
-    useSEO({
-        title: "Inscription",
-        description: "Créez votre compte Juridique Pro pour partager votre témoignage.",
-    })
+    useSEO(pageSEO("/inscription"))
 
     const navigate = useNavigate()
     const registerUser = useAuthStore((s) => s.register)

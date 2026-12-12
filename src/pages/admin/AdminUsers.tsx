@@ -16,7 +16,7 @@ import { toast } from "sonner"
 import { Users, Shield, ShieldOff, Trash2, UserCircle } from "lucide-react"
 
 export default function AdminUsers() {
-  useSEO({ title: "Admin — Utilisateurs" })
+  useSEO({ title: "Admin — Utilisateurs", noindex: true })
   const currentUser = useAuthStore((s) => s.user)
   const [users, setUsers] = useState<ApiUser[]>([])
   const [loading, setLoading] = useState(true)

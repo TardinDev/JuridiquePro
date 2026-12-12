@@ -69,7 +69,7 @@ function getImageUrl(url: string | null): string | null {
 }
 
 export default function AdminContent() {
-  useSEO({ title: "Admin — Contenu" })
+  useSEO({ title: "Admin — Contenu", noindex: true })
   const [items, setItems] = useState<HomepageContentItem[]>([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<"all" | "announcement" | "promotion" | "partner_ad">("all")

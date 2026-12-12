@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, Clock } from "lucide-react"
 import { CTA } from "@/components/sections/CTA"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import { apiGetBlogPosts, type ApiBlogPost } from "@/lib/api"
 
 const STATIC_POSTS = [
@@ -66,12 +66,7 @@ const STATIC_POSTS = [
 const CATEGORIES = ["Tous", "Création", "Juridique", "Fiscalité", "Conseils", "Financement"]
 
 export default function Blog() {
-  useSEO({
-    title: "Blog — Conseils création d'entreprise",
-    description:
-      "Blog Juridique Pro : guides pratiques sur la création d'entreprise, choix du statut juridique (SARL vs SAS), fiscalité auto-entrepreneur, domiciliation, aides aux entrepreneurs en France.",
-    canonical: "/blog",
-  })
+  useSEO(pageSEO("/blog"))
 
   const [posts, setPosts] = useState<(ApiBlogPost | typeof STATIC_POSTS[0])[]>(STATIC_POSTS)
   const [loading, setLoading] = useState(true)

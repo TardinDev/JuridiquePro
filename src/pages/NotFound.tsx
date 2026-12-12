@@ -5,7 +5,7 @@ import { MagneticButton } from "@/components/effects/MagneticButton"
 import { useSEO } from "@/hooks/useSEO"
 
 export default function NotFound() {
-  useSEO({ title: "Page introuvable" })
+  useSEO({ title: "Page introuvable", noindex: true })
 
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden">

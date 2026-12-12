@@ -2,6 +2,7 @@ import { useRef, useEffect } from "react"
 import { Link } from "react-router-dom"
 import { ArrowRight, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { COMPANY } from "@/lib/constants"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -65,7 +66,7 @@ export function CTA() {
           <div className="absolute inset-0">
             <img
               ref={imgRef}
-              src="/images/law.png"
+              src="/images/law.webp"
               alt=""
               className="h-full w-full object-cover"
               loading="lazy"
@@ -113,7 +114,7 @@ export function CTA() {
                 </Button>
               </Link>
 
-              <a href="tel:+33600000000">
+              <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}>
                 <Button
                   size="lg"
                   variant="outline"

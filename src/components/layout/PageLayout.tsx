@@ -5,9 +5,14 @@ import { SmoothScroll } from "@/components/effects/SmoothScroll"
 import { CustomCursor } from "@/components/effects/CustomCursor"
 import { ScrollProgress } from "@/components/effects/ScrollProgress"
 import { PageTransition } from "@/components/effects/PageTransition"
-import { useEffect } from "react"
+import { lazy, Suspense, useEffect } from "react"
 import { WhatsAppCard } from "@/components/effects/WhatsAppCard"
-import { ChatWidget } from "@/components/ChatWidget"
+import { CookieNotice } from "@/components/CookieNotice"
+
+// Chargé à part : le SDK du chatbot pèse lourd et n'est pas utile au premier affichage
+const ChatWidget = lazy(() =>
+  import("@/components/ChatWidget").then((m) => ({ default: m.ChatWidget }))
+)
 
 export function PageLayout() {
   const { pathname } = useLocation()
@@ -30,7 +35,10 @@ export function PageLayout() {
         <Footer />
       </SmoothScroll>
       <WhatsAppCard />
-      <ChatWidget />
+      <Suspense fallback={null}>
+        <ChatWidget />
+      </Suspense>
+      <CookieNotice />
     </>
   )
 }

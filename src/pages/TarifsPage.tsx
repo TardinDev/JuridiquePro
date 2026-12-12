@@ -9,7 +9,7 @@ import {
   type PricingCategory,
 } from "@/lib/constants"
 import { CTA } from "@/components/sections/CTA"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -157,12 +157,7 @@ function PricingSection({ category }: { category: PricingCategory }) {
 }
 
 export default function TarifsPage() {
-  useSEO({
-    title: "Tarifs — Création d'entreprise dès 0€ HT",
-    description:
-      "Tarifs Juridique Pro : création société dès 0€ HT, micro-entreprise 59€ HT, changement dirigeant 59€ HT, domiciliation 19€/mois, comptabilité 39€/mois. Forfaits transparents sans frais cachés.",
-    canonical: "/tarifs",
-  })
+  useSEO(pageSEO("/tarifs"))
 
   const [activeTab, setActiveTab] = useState(PRICING_CATEGORIES[0].id)
   const heroRef = useRef<HTMLElement>(null)

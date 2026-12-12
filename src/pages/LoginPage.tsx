@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import { LogIn, Mail, Lock, ArrowRight } from "lucide-react"
 import { useAuthStore } from "@/store/useAuthStore"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import { toast } from "sonner"
 
 const loginSchema = z.object({
@@ -20,10 +20,7 @@ const loginSchema = z.object({
 type LoginForm = z.infer<typeof loginSchema>
 
 export default function LoginPage() {
-    useSEO({
-        title: "Connexion",
-        description: "Connectez-vous à votre compte Juridique Pro pour laisser un témoignage.",
-    })
+    useSEO(pageSEO("/connexion"))
 
     const navigate = useNavigate()
     const location = useLocation()

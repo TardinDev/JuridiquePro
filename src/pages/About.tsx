@@ -4,7 +4,7 @@ import { Separator } from "@/components/ui/separator"
 import { Target, Eye, Handshake } from "lucide-react"
 import { Stats } from "@/components/sections/Stats"
 import { CTA } from "@/components/sections/CTA"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -32,12 +32,7 @@ const VALUES = [
 ]
 
 export default function About() {
-  useSEO({
-    title: "À propos — 15 ans d'expertise juridique",
-    description:
-      "Fondé par Clodia Oyane Nze, experte en droit des sociétés avec 15 ans d'expérience. Juridique Pro accompagne plus de 500 entreprises en France. Bureaux à Lyon-Vénissieux et Nice.",
-    canonical: "/a-propos",
-  })
+  useSEO(pageSEO("/a-propos"))
 
   const heroRef = useRef<HTMLElement>(null)
   const storyRef = useRef<HTMLElement>(null)

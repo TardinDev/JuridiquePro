@@ -1,12 +1,9 @@
 import { Badge } from "@/components/ui/badge"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import { COMPANY, LOCATIONS } from "@/lib/constants"
 
 export default function MentionsLegales() {
-  useSEO({
-    title: "Mentions légales",
-    description: "Mentions légales du site Juridique Pro — projuridique.com",
-  })
+  useSEO(pageSEO("/mentions-legales"))
 
   return (
     <>

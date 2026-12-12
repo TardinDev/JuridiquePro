@@ -13,7 +13,7 @@ import { toast } from "sonner"
 import { Mail, MailOpen, Archive, Phone, Clock, Trash2 } from "lucide-react"
 
 export default function AdminMessages() {
-  useSEO({ title: "Admin — Messages" })
+  useSEO({ title: "Admin — Messages", noindex: true })
   const [messages, setMessages] = useState<ApiContactMessage[]>([])
   const [loading, setLoading] = useState(true)
   const [expandedId, setExpandedId] = useState<number | null>(null)

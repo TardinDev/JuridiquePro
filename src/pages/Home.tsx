@@ -6,14 +6,10 @@ import { Testimonials } from "@/components/sections/Testimonials"
 import { FAQ } from "@/components/sections/FAQ"
 import { CTA } from "@/components/sections/CTA"
 import { HomepageContent } from "@/components/sections/HomepageContent"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 
 export default function Home() {
-  useSEO({
-    description:
-      "Juridique Pro — Cabinet expert en création de sociétés (SARL, SAS, SASU, SCI) dès 0€, micro-entreprise dès 59€. 500+ entreprises créées, 15 ans d'expérience. Bureaux à Lyon et Nice. Domiciliation, comptabilité, droit des sociétés.",
-    canonical: "/",
-  })
+  useSEO(pageSEO("/"))
 
   return (
     <div className="relative">

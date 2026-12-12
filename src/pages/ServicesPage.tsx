@@ -6,19 +6,14 @@ import { Badge } from "@/components/ui/badge"
 import { SERVICES } from "@/lib/constants"
 import { MagneticButton } from "@/components/effects/MagneticButton"
 import { CTA } from "@/components/sections/CTA"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function ServicesPage() {
-  useSEO({
-    title: "Services — Création d'entreprise, droit des sociétés, domiciliation",
-    description:
-      "Services Juridique Pro : création de société (SARL, SAS, SASU, SCI, EURL) dès 0€ HT, micro-entreprise dès 59€ HT, modification de statuts, domiciliation à Lyon et Nice, comptabilité, gestion administrative. Garantie anti-rejet du greffe.",
-    canonical: "/services",
-  })
+  useSEO(pageSEO("/services"))
 
   const heroRef = useRef<HTMLElement>(null)
 

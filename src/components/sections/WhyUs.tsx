@@ -70,7 +70,9 @@ export function WhyUs() {
             <div className="aspect-[3/4]">
               <img
                 ref={imgRef}
-                src="/images/juridique.jpeg"
+                src="/images/juridique.webp"
+                width={896}
+                height={1200}
                 alt="Juriste examinant des documents avec vue sur la ville"
                 className="h-full w-full object-cover object-center"
                 loading="lazy"

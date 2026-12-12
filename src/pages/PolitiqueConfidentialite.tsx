@@ -1,13 +1,9 @@
 import { Badge } from "@/components/ui/badge"
-import { useSEO } from "@/hooks/useSEO"
+import { useSEO, pageSEO } from "@/hooks/useSEO"
 import { COMPANY } from "@/lib/constants"
 
 export default function PolitiqueConfidentialite() {
-  useSEO({
-    title: "Politique de confidentialité",
-    description:
-      "Politique de confidentialité et protection des données personnelles — Juridique Pro",
-  })
+  useSEO(pageSEO("/politique-de-confidentialite"))
 
   return (
     <>
@@ -47,7 +43,7 @@ export default function PolitiqueConfidentialite() {
               <li><strong>Formulaire de contact :</strong> nom, email, téléphone (optionnel), sujet et message</li>
               <li><strong>Création de compte :</strong> nom complet, adresse email, mot de passe (stocké de manière chiffrée)</li>
               <li><strong>Témoignages :</strong> nom, rôle/entreprise, contenu du témoignage, note</li>
-              <li><strong>Données de navigation :</strong> adresse IP, type de navigateur, pages visitées (via cookies analytiques, si activés)</li>
+              <li><strong>Données de navigation :</strong> adresse IP, type de navigateur, pages visitées (mesure d'audience anonyme, sans cookie)</li>
             </ul>
 
             <h2>3. Finalités du traitement</h2>
@@ -113,9 +109,14 @@ export default function PolitiqueConfidentialite() {
 
             <h2>8. Cookies</h2>
             <p>
-              Le site utilise des cookies strictement nécessaires au fonctionnement du site
-              (authentification, préférences). Des cookies analytiques peuvent être utilisés
-              pour mesurer l'audience du site, sous réserve de votre consentement.
+              Le site n'utilise que des traceurs strictement nécessaires à son fonctionnement :
+              le stockage local du navigateur conserve votre session si vous créez un compte,
+              ainsi que vos préférences d'affichage. Ces traceurs sont exemptés de consentement.
+            </p>
+            <p>
+              La mesure d'audience est assurée par Vercel Web Analytics, un outil qui ne dépose
+              aucun cookie et ne suit pas les visiteurs d'un site à l'autre. Il produit uniquement
+              des statistiques agrégées et anonymes (pages vues, pays, type d'appareil).
             </p>
 
             <h2>9. Sécurité</h2>

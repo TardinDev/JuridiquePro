@@ -13,7 +13,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link to="/" className="mb-6 inline-flex items-center gap-3">
               <img
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="Juridique Pro"
                 className="h-12 w-auto"
               />
@@ -126,8 +126,9 @@ export function Footer() {
                 </svg>
               </a>
 
-              <a href="https://wa.me/33667918597"
+              <a href="https://wa.me/33758745623"
                 target="_blank" rel="noopener noreferrer"
+                aria-label="WhatsApp"
                 className="flex items-center gap-3 group/wa">
                 <div className="flex h-7 w-7 items-center justify-center rounded-md bg-royal/[0.08]">
                   <svg className="h-3.5 w-3.5 text-royal/70" viewBox="0 0 24 24" fill="currentColor">
@@ -142,22 +143,23 @@ export function Footer() {
 
         <Separator className="my-10 bg-white/10" />
 
-        <div className="flex flex-col items-center justify-between gap-4 text-xs text-white/30 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 text-xs text-white/60 md:flex-row">
           <p>&copy; {currentYear} {COMPANY.name}. Tous droits réservés.</p>
           <div className="flex gap-6">
             <span>SIREN : {COMPANY.siren}</span>
             <span>APE : {COMPANY.ape}</span>
           </div>
           <div className="flex gap-4">
-            <Link to="/mentions-legales" className="transition-colors hover:text-white/60">Mentions légales</Link>
-            <Link to="/politique-de-confidentialite" className="transition-colors hover:text-white/60">Politique de confidentialité</Link>
+            <Link to="/mentions-legales" className="transition-colors hover:text-white">Mentions légales</Link>
+            <Link to="/politique-de-confidentialite" className="transition-colors hover:text-white">Politique de confidentialité</Link>
+            <Link to="/cgu" className="transition-colors hover:text-white">CGU</Link>
           </div>
         </div>
 
         <div className="mt-6 text-center">
-          <p className="text-[11px] text-white/20">
+          <p className="text-[11px] text-white/50">
             Développé par{" "}
-            <a href="https://evoubap.com" target="_blank" rel="noopener noreferrer" className="text-white/30 hover:text-royal transition-colors">
+            <a href="https://evoubap.com" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors">
               evoubap.com
             </a>
           </p>
