@@ -20,6 +20,12 @@ const contactSchema = z.object({
 // ── POST /api/contact ─────────────────────────────────────────
 router.post("/", async (req, res) => {
     try {
+        // Pot de miel : champ invisible pour un humain, rempli par les robots
+        if (typeof req.body?.website === "string" && req.body.website.trim() !== "") {
+            res.status(201).json({ message: "Message envoyé avec succès ! Nous vous répondons sous 24h." })
+            return
+        }
+
         const parsed = contactSchema.safeParse(req.body)
         if (!parsed.success) {
             res.status(400).json({

@@ -23,7 +23,11 @@ const contactSchema = z.object({
   email: z.string().email("Adresse email invalide"),
   phone: z.string().optional(),
   subject: z.string().min(3, "Le sujet est requis"),
-  message: z.string().min(10, "Le message doit contenir au moins 10 caractères"),
+  message: z
+    .string()
+    .min(10, "Le message doit contenir au moins 10 caractères")
+    .max(2000, "Le message ne doit pas dépasser 2000 caractères"),
+  website: z.string().optional(),
 })
 
 type ContactForm = z.infer<typeof contactSchema>
@@ -144,6 +148,11 @@ export default function ContactPage() {
                 </p>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                  {/* Pot de miel anti-spam : masqué aux humains et aux lecteurs d'écran */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label htmlFor="website">Ne pas remplir ce champ</label>
+                    <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+                  </div>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <Label htmlFor="name" className="mb-2 block text-sm font-medium">

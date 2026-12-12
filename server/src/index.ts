@@ -3,6 +3,7 @@ dotenv.config()
 
 import express from "express"
 import cors from "cors"
+import { authLimiter, chatLimiter, contactLimiter } from "./rateLimit.js"
 import path from "path"
 import { fileURLToPath } from "url"
 import { initializeDatabase } from "./db.js"
@@ -19,6 +20,9 @@ import backupRoutes from "./routes/backup.routes.js"
 
 const app = express()
 const PORT = parseInt(process.env.PORT || "3001", 10)
+
+// Render place un proxy devant l'app : nécessaire pour lire la vraie IP du client
+app.set("trust proxy", 1)
 
 // ── Middleware ───────────────────────────────────────────────────
 const allowedOrigins = [
@@ -48,12 +52,16 @@ const uploadsDir = path.resolve(__dirname, "../uploads")
 app.use("/uploads", express.static(uploadsDir))
 
 // ── Routes ──────────────────────────────────────────────────────
+app.use("/api/auth/login", authLimiter)
+app.use("/api/auth/register", authLimiter)
 app.use("/api/auth", authRoutes)
 app.use("/api/testimonials", testimonialRoutes)
+app.post("/api/contact", contactLimiter)
 app.use("/api/contact", contactRoutes)
 app.use("/api/blog", blogRoutes)
 app.use("/api/admin", adminRoutes)
 app.use("/api/backup", backupRoutes)
+app.post("/api/chat", chatLimiter)
 app.use("/api/chat", chatRoutes)
 app.use("/api/upload", uploadRoutes)
 app.use("/api/content", contentRoutes)
